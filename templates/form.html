@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Escolha de Professores</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Escolha a posição de cada professor</h2>
+
+    <form method="POST">
+
+        <label>Nome do estudante</label>
+        <input type="text" name="nome" required>
+
+        <label>Série</label>
+        <input type="text" name="serie" required>
+
+        <hr>
+
+        <label>Eloize – Matemática</label>
+        <select name="eloize" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Diego – Educação Física</label>
+        <select name="diego" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Graziane – Ciências / Biologia</label>
+        <select name="graziane" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Jeanete – Língua Inglesa</label>
+        <select name="jeanete" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Jéssica – Língua Portuguesa</label>
+        <select name="jessica" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Priscila – Geografia</label>
+        <select name="priscila" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <label>Rodrigo – História</label>
+        <select name="rodrigo" class="ranking" required>
+            <option value="">Selecione</option>
+            <option value="1">1º</option>
+            <option value="2">2º</option>
+            <option value="3">3º</option>
+            <option value="4">4º</option>
+            <option value="5">5º</option>
+            <option value="6">6º</option>
+            <option value="7">7º</option>
+        </select>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+</div>
+
+<script>
+const selects = document.querySelectorAll('.ranking');
+
+function atualizarOpcoes() {
+    const usados = Array.from(selects)
+        .map(s => s.value)
+        .filter(v => v !== "");
+
+    selects.forEach(select => {
+        Array.from(select.options).forEach(option => {
+            if (
+                option.value !== "" &&
+                usados.includes(option.value) &&
+                option.value !== select.value
+            ) {
+                option.disabled = true;
+            } else {
+                option.disabled = false;
+            }
+        });
+    });
+}
+
+selects.forEach(s => s.addEventListener('change', atualizarOpcoes));
+</script>
+
+</body>
+</html>
